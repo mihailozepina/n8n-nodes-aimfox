@@ -76,4 +76,55 @@ export const blacklistFields: INodeProperties[] = [
 		default: 100,
 		description: 'How many profiles to return per page',
 	},
+	{
+		displayName: 'Profile URLs',
+		name: 'profileUrls',
+		type: 'string',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: ['blacklist'],
+				operation: ['addProfilesToBlacklist'],
+			},
+		},
+		default: '',
+		placeholder: 'https://www.linkedin.com/in/john-doe/, https://www.linkedin.com/in/jane-doe/',
+		description: 'Comma-separated list of LinkedIn profile URLs to blacklist',
+	},
+	{
+		displayName: 'Facet',
+		name: 'facetName',
+		type: 'options',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: ['blacklist'],
+				operation: ['getBlacklistedProfileFacet'],
+			},
+		},
+		options: [
+			{ name: 'Current Companies', value: 'current_companies' },
+			{ name: 'Languages', value: 'languages' },
+			{ name: 'Locations', value: 'locations' },
+			{ name: 'Past Companies', value: 'past_companies' },
+			{ name: 'Premium', value: 'premium' },
+			{ name: 'Schools', value: 'schools' },
+		],
+		default: 'locations',
+		description: 'The filter to return values for',
+	},
+	{
+		displayName: 'Filters (JSON)',
+		name: 'filters',
+		type: 'json',
+		displayOptions: {
+			show: {
+				resource: ['blacklist'],
+				operation: ['getBlacklistedProfileFacet', 'getBlacklistedProfilesCount'],
+			},
+		},
+		default: '{}',
+		description:
+			'Search filters, for example {"keyword": "recruiter"}. Leave {} to match everything. See Get Blacklisted Profiles Count in the Aimfox API docs.',
+	},
 ];

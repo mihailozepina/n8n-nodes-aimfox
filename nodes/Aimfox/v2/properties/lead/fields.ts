@@ -8,7 +8,13 @@ export const leadFields: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['lead'],
-				operation: ['getLead', 'getLeadJourney', 'addLabelToLead', 'removeLabelFromLead', 'addNoteToLead'],
+				operation: [
+					'getLead',
+					'getLeadJourney',
+					'addLabelToLead',
+					'removeLabelFromLead',
+					'addNoteToLead',
+				],
 			},
 		},
 		default: '',
@@ -267,5 +273,44 @@ export const leadFields: INodeProperties[] = [
 				},
 			},
 		],
+	},
+	{
+		displayName: 'Facet',
+		name: 'facetName',
+		type: 'options',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: ['lead'],
+				operation: ['getLeadFacet'],
+			},
+		},
+		options: [
+			{ name: 'Current Companies', value: 'current_companies' },
+			{ name: 'Interests', value: 'interests' },
+			{ name: 'Labels', value: 'labels' },
+			{ name: 'Languages', value: 'languages' },
+			{ name: 'Lead Of', value: 'lead_of' },
+			{ name: 'Locations', value: 'locations' },
+			{ name: 'Origins', value: 'origins' },
+			{ name: 'Past Companies', value: 'past_companies' },
+			{ name: 'Skills', value: 'skills' },
+		],
+		default: 'locations',
+		description: 'The filter to return values for',
+	},
+	{
+		displayName: 'Filters (JSON)',
+		name: 'filters',
+		type: 'json',
+		displayOptions: {
+			show: {
+				resource: ['lead'],
+				operation: ['getLeadFacet', 'getLeadsCount'],
+			},
+		},
+		default: '{}',
+		description:
+			'Search filters, for example {"keywords": "founder", "replied": true}. Leave {} to match everything. See Search Leads in the Aimfox API docs.',
 	},
 ];

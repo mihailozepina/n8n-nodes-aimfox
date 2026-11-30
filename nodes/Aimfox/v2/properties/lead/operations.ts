@@ -81,6 +81,20 @@ export const leadOperations: INodeProperties = {
 			},
 		},
 		{
+			name: 'Get Lead Facet',
+			value: 'getLeadFacet',
+			action: 'Get a lead facet',
+			description:
+				'Get the values of one filter among the leads that match the search, with a count for each',
+			routing: {
+				request: {
+					method: 'POST',
+					url: '=/leads:search/facets/{{$parameter["facetName"]}}',
+					body: '={{ (v => typeof v === "string" ? JSON.parse(v || "{}") : (v || {}))($parameter["filters"]) }}',
+				},
+			},
+		},
+		{
 			name: 'Get Lead Journey',
 			value: 'getLeadJourney',
 			action: 'Get lead journey',
@@ -90,6 +104,19 @@ export const leadOperations: INodeProperties = {
 					method: 'GET',
 					url: '=/leads/{{$parameter["leadId"]}}/journey',
 					headers: {},
+				},
+			},
+		},
+		{
+			name: 'Get Leads Count',
+			value: 'getLeadsCount',
+			action: 'Count leads',
+			description: 'Count the leads that match the filters',
+			routing: {
+				request: {
+					method: 'POST',
+					url: '/leads:search/total',
+					body: '={{ (v => typeof v === "string" ? JSON.parse(v || "{}") : (v || {}))($parameter["filters"]) }}',
 				},
 			},
 		},

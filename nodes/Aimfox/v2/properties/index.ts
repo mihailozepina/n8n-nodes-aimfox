@@ -2,6 +2,8 @@ import { INodeProperties } from 'n8n-workflow';
 import { accountFields } from './account/fields';
 import { assetFields } from './asset/fields';
 import { assetOperations } from './asset/operations';
+import { attachmentFields, fileFields } from './attachment/fields';
+import { attachmentOperations } from './attachment/operations';
 import { accountOperations } from './account/operations';
 import { blacklistFields } from './blacklist/fields';
 import { blacklistOperations } from './blacklist/operations';
@@ -17,6 +19,8 @@ import { labelFields } from './label/fields';
 import { labelOperations } from './label/operations';
 import { leadFields } from './lead/fields';
 import { leadOperations } from './lead/operations';
+import { listFields } from './list/fields';
+import { listOperations } from './list/operations';
 import { noteFields } from './note/fields';
 import { webhookFields } from './webhook/fields';
 import { webhookOperations } from './webhook/operations';
@@ -36,6 +40,10 @@ const resourceOptions: INodeProperties = {
 		{
 			name: 'Asset',
 			value: 'asset',
+		},
+		{
+			name: 'Attachment',
+			value: 'attachment',
 		},
 		{
 			name: 'Blacklist',
@@ -66,6 +74,10 @@ const resourceOptions: INodeProperties = {
 			value: 'lead',
 		},
 		{
+			name: 'List',
+			value: 'list',
+		},
+		{
 			name: 'Webhook',
 			value: 'webhook',
 		},
@@ -81,6 +93,7 @@ export const aimfoxNodeProperties = [
 	resourceOptions,
 	accountOperations,
 	assetOperations,
+	attachmentOperations,
 	blacklistOperations,
 	conversationOperations,
 	campaignOperations,
@@ -88,10 +101,13 @@ export const aimfoxNodeProperties = [
 	flowOperations,
 	labelOperations,
 	leadOperations,
+	listOperations,
 	webhookOperations,
 	workflowTemplateOperations,
 	...accountFields,
 	...assetFields,
+	...attachmentFields,
+	...fileFields('attachment', ['uploadAttachment']),
 	...blacklistFields,
 	...campaignFields,
 	...conversationFields,
@@ -99,6 +115,7 @@ export const aimfoxNodeProperties = [
 	...flowFields,
 	...labelFields,
 	...leadFields,
+	...listFields,
 	...noteFields,
 	...webhookFields,
 	...workflowTemplateFields,

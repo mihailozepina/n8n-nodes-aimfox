@@ -18,6 +18,14 @@ export const campaignFields: INodeProperties[] = [
 					'removeProfileFromCampaign',
 					'removeProfilesByUrn',
 					'getCampaignMetrics',
+					'addAccountToCampaign',
+					'deleteCampaign',
+					'exportCampaignTargets',
+					'getCampaignTargetFacet',
+					'getCampaignTargetsCount',
+					'listCancelledCampaignTargets',
+					'removeAccountFromCampaign',
+					'searchCampaignTargets',
 				],
 			},
 		},
@@ -130,7 +138,8 @@ export const campaignFields: INodeProperties[] = [
 				name: 'cloneList',
 				type: 'boolean',
 				default: false,
-				description: 'Whether to run on a private copy of the list, so later changes to the list don\'t affect the campaign. Only with List ID.',
+				description:
+					"Whether to run on a private copy of the list, so later changes to the list don't affect the campaign. Only with List ID.",
 				routing: {
 					send: {
 						type: 'body',
@@ -169,7 +178,8 @@ export const campaignFields: INodeProperties[] = [
 				name: 'listId',
 				type: 'string',
 				default: '',
-				description: 'Run the campaign on an existing list. Leave it out to create a new, empty list for the campaign.',
+				description:
+					'Run the campaign on an existing list. Leave it out to create a new, empty list for the campaign.',
 				routing: {
 					send: {
 						type: 'body',
@@ -191,7 +201,8 @@ export const campaignFields: INodeProperties[] = [
 		},
 		default: '',
 		placeholder: 'john-doe-bb1869208',
-		description: 'The public identifier of the profile to remove (from linkedin.com/in/john-doe → john-doe)',
+		description:
+			'The public identifier of the profile to remove (from linkedin.com/in/john-doe → john-doe)',
 		required: true,
 	},
 	{
@@ -208,5 +219,67 @@ export const campaignFields: INodeProperties[] = [
 		placeholder: 'ACoAAAK-hCcB6RvA71OCuRk-JHYpV6FFKIjbxpY, ACoAAEJf0cEB1xJUsEqzamNA07--LN7lnZHDdbk',
 		description: 'Comma-separated LinkedIn URNs of the profiles to remove',
 		required: true,
+	},
+	{
+		displayName: 'Account ID',
+		name: 'campaignAccountId',
+		type: 'string',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: ['campaign'],
+				operation: ['addAccountToCampaign', 'removeAccountFromCampaign'],
+			},
+		},
+		default: '',
+		placeholder: '885983605',
+		description: 'The ID of the LinkedIn account to add to or remove from the campaign',
+	},
+	{
+		displayName: 'Facet',
+		name: 'facetName',
+		type: 'options',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: ['campaign'],
+				operation: ['getCampaignTargetFacet'],
+			},
+		},
+		options: [
+			{ name: 'Cancel Transitions', value: 'cancel_transitions' },
+			{ name: 'Current Companies', value: 'current_companies' },
+			{ name: 'Favorite', value: 'favorite' },
+			{ name: 'Labels', value: 'labels' },
+			{ name: 'Languages', value: 'languages' },
+			{ name: 'Locations', value: 'locations' },
+			{ name: 'Owner', value: 'owner' },
+			{ name: 'Past Companies', value: 'past_companies' },
+			{ name: 'Premium', value: 'premium' },
+			{ name: 'Replied', value: 'replied' },
+			{ name: 'Schools', value: 'schools' },
+			{ name: 'States', value: 'states' },
+		],
+		default: 'locations',
+		description: 'The filter to return values for',
+	},
+	{
+		displayName: 'Filters (JSON)',
+		name: 'filters',
+		type: 'json',
+		displayOptions: {
+			show: {
+				resource: ['campaign'],
+				operation: [
+					'exportCampaignTargets',
+					'getCampaignTargetFacet',
+					'getCampaignTargetsCount',
+					'searchCampaignTargets',
+				],
+			},
+		},
+		default: '{}',
+		description:
+			'Search filters, for example {"states": ["init"], "keyword": "founder"}. Leave {} to match everything. See Search Campaign Targets in the Aimfox API docs.',
 	},
 ];

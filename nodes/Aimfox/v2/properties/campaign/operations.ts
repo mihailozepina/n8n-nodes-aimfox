@@ -13,6 +13,21 @@ export const campaignOperations: INodeProperties = {
 	},
 	options: [
 		{
+			name: 'Add Account to Campaign',
+			value: 'addAccountToCampaign',
+			action: 'Add an account to a campaign',
+			description: 'Add a LinkedIn account to the campaign, so it sends for it too',
+			routing: {
+				request: {
+					method: 'POST',
+					url: '=/campaigns/{{$parameter["campaignId"]}}/accounts',
+					body: {
+						account_id: '={{Number($parameter["campaignAccountId"])}}',
+					},
+				},
+			},
+		},
+		{
 			name: 'Add Profile to Campaign',
 			value: 'addProfileToCampaign',
 			action: 'Add profile to campaign',
@@ -60,7 +75,8 @@ export const campaignOperations: INodeProperties = {
 			name: 'Create Campaign',
 			value: 'createCampaign',
 			action: 'Create a campaign',
-			description: 'Create a new Aimfox campaign. Give it a flow (Flow → Save Flow) before starting it.',
+			description:
+				'Create a new Aimfox campaign. Give it a flow (Flow → Save Flow) before starting it.',
 			routing: {
 				request: {
 					method: 'POST',
@@ -70,6 +86,31 @@ export const campaignOperations: INodeProperties = {
 						name: '={{$parameter["campaignName"]}}',
 						account_ids: '={{$parameter["accountIds"].split(",").map(id => id.trim())}}',
 					},
+				},
+			},
+		},
+		{
+			name: 'Delete Campaign',
+			value: 'deleteCampaign',
+			action: 'Delete a campaign',
+			description: 'Delete a campaign',
+			routing: {
+				request: {
+					method: 'DELETE',
+					url: '=/campaigns/{{$parameter["campaignId"]}}',
+				},
+			},
+		},
+		{
+			name: 'Export Targets',
+			value: 'exportCampaignTargets',
+			action: 'Export campaign targets',
+			description: 'Export the targets that match the filters; returns a download URL',
+			routing: {
+				request: {
+					method: 'POST',
+					url: '=/campaigns/{{$parameter["campaignId"]}}/targets:export',
+					body: '={{ (v => typeof v === "string" ? JSON.parse(v || "{}") : (v || {}))($parameter["filters"]) }}',
 				},
 			},
 		},
@@ -90,13 +131,41 @@ export const campaignOperations: INodeProperties = {
 			name: 'Get Campaign Metrics',
 			value: 'getCampaignMetrics',
 			action: 'Get campaign metrics',
-			description: "Get a campaign's results: views, connections, messages, InMails, replies and more",
+			description:
+				"Get a campaign's results: views, connections, messages, InMails, replies and more",
 			routing: {
 				request: {
 					method: 'POST',
 					url: '=/campaigns/{{$parameter["campaignId"]}}/metrics',
 					headers: {},
 					body: {},
+				},
+			},
+		},
+		{
+			name: 'Get Target Facet',
+			value: 'getCampaignTargetFacet',
+			action: 'Get a campaign target facet',
+			description:
+				"Get the values of one filter among the campaign's targets, with a count for each",
+			routing: {
+				request: {
+					method: 'POST',
+					url: '=/campaigns/{{$parameter["campaignId"]}}/targets:search/facets/{{$parameter["facetName"]}}',
+					body: '={{ (v => typeof v === "string" ? JSON.parse(v || "{}") : (v || {}))($parameter["filters"]) }}',
+				},
+			},
+		},
+		{
+			name: 'Get Targets Count',
+			value: 'getCampaignTargetsCount',
+			action: 'Count campaign targets',
+			description: "Count the campaign's targets that match the filters",
+			routing: {
+				request: {
+					method: 'POST',
+					url: '=/campaigns/{{$parameter["campaignId"]}}/targets:search/total',
+					body: '={{ (v => typeof v === "string" ? JSON.parse(v || "{}") : (v || {}))($parameter["filters"]) }}',
 				},
 			},
 		},
@@ -115,6 +184,18 @@ export const campaignOperations: INodeProperties = {
 			},
 		},
 		{
+			name: 'List Cancelled Targets',
+			value: 'listCancelledCampaignTargets',
+			action: 'List cancelled campaign targets',
+			description: "List the campaign's cancelled targets and why they were cancelled",
+			routing: {
+				request: {
+					method: 'GET',
+					url: '=/campaigns/{{$parameter["campaignId"]}}/cancelled',
+				},
+			},
+		},
+		{
 			name: 'Pause',
 			value: 'pauseCampaign',
 			action: 'Pause a campaign',
@@ -127,6 +208,19 @@ export const campaignOperations: INodeProperties = {
 					body: {
 						state: 'PAUSED',
 					},
+				},
+			},
+		},
+		{
+			name: 'Remove Account From Campaign',
+			value: 'removeAccountFromCampaign',
+			action: 'Remove an account from a campaign',
+			description:
+				'Take a LinkedIn account off the campaign; its targets in the campaign are cancelled',
+			routing: {
+				request: {
+					method: 'DELETE',
+					url: '=/campaigns/{{$parameter["campaignId"]}}/accounts/{{$parameter["campaignAccountId"]}}',
 				},
 			},
 		},
@@ -156,6 +250,19 @@ export const campaignOperations: INodeProperties = {
 					body: {
 						urns: '={{$parameter["profileUrns"].split(",").map(urn => urn.trim())}}',
 					},
+				},
+			},
+		},
+		{
+			name: 'Search Targets',
+			value: 'searchCampaignTargets',
+			action: 'Search campaign targets',
+			description: "Search the campaign's targets",
+			routing: {
+				request: {
+					method: 'POST',
+					url: '=/campaigns/{{$parameter["campaignId"]}}/targets:search',
+					body: '={{ (v => typeof v === "string" ? JSON.parse(v || "{}") : (v || {}))($parameter["filters"]) }}',
 				},
 			},
 		},

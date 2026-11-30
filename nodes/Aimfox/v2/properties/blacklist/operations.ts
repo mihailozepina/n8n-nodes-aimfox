@@ -41,6 +41,48 @@ export const blacklistOperations: INodeProperties = {
 			},
 		},
 		{
+			name: 'Add Profiles to Blacklist',
+			value: 'addProfilesToBlacklist',
+			action: 'Add profiles to blacklist',
+			description: 'Blacklist one or more LinkedIn profiles by URL',
+			routing: {
+				request: {
+					method: 'POST',
+					url: '/blacklist',
+					body: {
+						urls: '={{$parameter["profileUrls"].split(",").map(url => url.trim())}}',
+					},
+				},
+			},
+		},
+		{
+			name: 'Get Blacklisted Profile Facet',
+			value: 'getBlacklistedProfileFacet',
+			action: 'Get a blacklisted profile facet',
+			description:
+				'Get the values of one filter among the blacklisted profiles, with a count for each',
+			routing: {
+				request: {
+					method: 'POST',
+					url: '=/blacklist:search/facets/{{$parameter["facetName"]}}',
+					body: '={{ (v => typeof v === "string" ? JSON.parse(v || "{}") : (v || {}))($parameter["filters"]) }}',
+				},
+			},
+		},
+		{
+			name: 'Get Blacklisted Profiles Count',
+			value: 'getBlacklistedProfilesCount',
+			action: 'Count blacklisted profiles',
+			description: 'Count the blacklisted profiles that match the filters',
+			routing: {
+				request: {
+					method: 'POST',
+					url: '/blacklist:search/total',
+					body: '={{ (v => typeof v === "string" ? JSON.parse(v || "{}") : (v || {}))($parameter["filters"]) }}',
+				},
+			},
+		},
+		{
 			name: 'List Blacklisted Companies',
 			value: 'listBlacklistedCompanies',
 			action: 'List blacklisted companies',

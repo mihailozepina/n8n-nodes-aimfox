@@ -1,4 +1,5 @@
 import { INodeProperties } from 'n8n-workflow';
+import { fileFields } from '../attachment/fields';
 
 export const conversationFields: INodeProperties[] = [
 	{
@@ -8,7 +9,15 @@ export const conversationFields: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['conversation'],
-				operation: ['getConversation', 'sendMessageToConversation', 'markConversationAsRead'],
+				operation: [
+					'getConversation',
+					'sendMessageToConversation',
+					'markConversationAsRead',
+					'deleteMessage',
+					'editMessage',
+					'reactToMessage',
+					'sendVoiceNoteToConversation',
+				],
 			},
 		},
 		default: '',
@@ -30,6 +39,12 @@ export const conversationFields: INodeProperties[] = [
 					'startConversation',
 					'sendMessageToConversation',
 					'markConversationAsRead',
+					'deleteMessage',
+					'editMessage',
+					'reactToMessage',
+					'sendVoiceNoteToConversation',
+					'startConversationWithVoiceNote',
+					'uploadFile',
 				],
 			},
 		},
@@ -45,7 +60,7 @@ export const conversationFields: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['conversation'],
-				operation: ['getLeadConversation', 'startConversation'],
+				operation: ['getLeadConversation', 'startConversation', 'startConversationWithVoiceNote'],
 			},
 		},
 		default: '',
@@ -60,7 +75,7 @@ export const conversationFields: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['conversation'],
-				operation: ['startConversation', 'sendMessageToConversation'],
+				operation: ['startConversation', 'sendMessageToConversation', 'editMessage'],
 			},
 		},
 		default: '',
@@ -68,4 +83,52 @@ export const conversationFields: INodeProperties[] = [
 		description: 'The message to send in the conversation',
 		required: true,
 	},
+	{
+		displayName: 'Message URN',
+		name: 'messageUrn',
+		type: 'string',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: ['conversation'],
+				operation: ['deleteMessage', 'editMessage', 'reactToMessage'],
+			},
+		},
+		default: '',
+		placeholder: '2-MTczMTgzNzQyMTM4OGI1NzMzNC0wMDMm...',
+		description: "The URN of the message, as in the conversation's messages",
+	},
+	{
+		displayName: 'Emoji',
+		name: 'emoji',
+		type: 'string',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: ['conversation'],
+				operation: ['reactToMessage'],
+			},
+		},
+		default: '',
+		placeholder: '👍',
+		description: 'The emoji to react with',
+	},
+	{
+		displayName: 'Remove Reaction',
+		name: 'unreact',
+		type: 'boolean',
+		displayOptions: {
+			show: {
+				resource: ['conversation'],
+				operation: ['reactToMessage'],
+			},
+		},
+		default: false,
+		description: 'Whether to remove this reaction instead of adding it',
+	},
+	...fileFields('conversation', [
+		'sendVoiceNoteToConversation',
+		'startConversationWithVoiceNote',
+		'uploadFile',
+	]),
 ];

@@ -12,6 +12,18 @@ export const accountOperations: INodeProperties = {
 	},
 	options: [
 		{
+			name: 'Get Account',
+			value: 'getAccount',
+			action: 'Get an account',
+			description: "Get a LinkedIn account's profile",
+			routing: {
+				request: {
+					method: 'GET',
+					url: '=/accounts/{{$parameter["accountId"]}}/profile',
+				},
+			},
+		},
+		{
 			name: 'Get Account Limits',
 			value: 'getAccountLimits',
 			action: 'Get account limits',
@@ -34,6 +46,20 @@ export const accountOperations: INodeProperties = {
 					method: 'GET',
 					url: '/accounts',
 					headers: {},
+				},
+			},
+		},
+		{
+			name: 'List Interactions',
+			value: 'listInteractions',
+			action: 'List interactions',
+			description:
+				'Count the interactions (views, connections, messages, replies...) per time bucket',
+			routing: {
+				request: {
+					method: 'POST',
+					url: '/analytics/interactions',
+					body: '={{ (ids => ids ? { account_ids: ids.split(",").map(id => id.trim()) } : {})($parameter["accountIds"]) }}',
 				},
 			},
 		},
