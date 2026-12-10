@@ -134,20 +134,6 @@ export const campaignFields: INodeProperties[] = [
 		default: {},
 		options: [
 			{
-				displayName: 'Clone List',
-				name: 'cloneList',
-				type: 'boolean',
-				default: false,
-				description:
-					"Whether to run on a private copy of the list, so later changes to the list don't affect the campaign. Only with List ID.",
-				routing: {
-					send: {
-						type: 'body',
-						property: 'clone_list',
-					},
-				},
-			},
-			{
 				displayName: 'Exclude Active Targets',
 				name: 'excludeActiveTargets',
 				type: 'boolean',
@@ -179,7 +165,7 @@ export const campaignFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Run the campaign on an existing list. Leave it out to create a new, empty list for the campaign.',
+					'Run the campaign on an existing list. The campaign uses that list itself, so later changes to the list also affect the campaign. Leave it out to create a new, empty list for the campaign.',
 				routing: {
 					send: {
 						type: 'body',
