@@ -26,6 +26,7 @@ export class AimfoxTrigger implements INodeType {
 		icon: 'file:aimfox.svg',
 		group: ['trigger'],
 		version: 1,
+		subtitle: '={{($parameter["events"] || []).join(", ")}}',
 		description: 'Starts the workflow when Aimfox events occur',
 		defaults: {
 			name: 'Aimfox Trigger',
@@ -129,7 +130,15 @@ export class AimfoxTrigger implements INodeType {
 
 						await this.helpers.httpRequestWithAuthentication.call(this, 'aimfoxApi', options);
 					} catch (error) {
-						return false;
+						// Already deleted in Aimfox: nothing left to remove
+						const status = error?.httpCode ?? error?.response?.status ?? error?.statusCode;
+						if (String(status) !== '404') {
+							this.logger.error('Aimfox Trigger: failed to delete the webhook', {
+								webhookId: webhookData.webhookId,
+								error: error?.message,
+							});
+							return false;
+						}
 					}
 
 					delete webhookData.webhookId;
