@@ -23,7 +23,7 @@
     "format": "prettier nodes credentials --write",
     "lint": "eslint nodes credentials package.json",
     "lintfix": "eslint nodes credentials package.json --fix",
-    "prepublishOnly": "npm run build && npm run lint -c .eslintrc.prepublish.js nodes credentials package.json"
+    "prepublishOnly": "npm run build && npm run lint"
   },
   "files": [
     "dist"
@@ -39,8 +39,9 @@
     ]
   },
   "devDependencies": {
-    "@typescript-eslint/parser": "~5.45",
-    "eslint-plugin-n8n-nodes-base": "^1.11.0",
+    "@n8n/node-cli": "^1.5.6",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.29.0",
     "gulp": "^4.0.2",
     "prettier": "^2.7.1",
     "typescript": "~5.0"

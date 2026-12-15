@@ -7,6 +7,7 @@ export const AIMFOX_DEFAULT_BASE_URL = 'https://api.aimfox.com/api/v2';
 export class AimfoxApi implements ICredentialType {
 	name = 'aimfoxApi';
 	displayName = 'Aimfox API';
+	icon = 'file:aimfox.svg' as const;
 	documentationUrl =
 		'https://docs.aimfox.com';
 	properties: INodeProperties[] = [

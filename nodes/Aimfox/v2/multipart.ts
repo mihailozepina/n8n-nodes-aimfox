@@ -1,39 +1,34 @@
 import { IExecuteSingleFunctions, IHttpRequestOptions } from 'n8n-workflow';
 
-// The Buffer type n8n hands out, without needing Node's type definitions here
-type Bytes = Awaited<ReturnType<IExecuteSingleFunctions['helpers']['getBinaryDataBuffer']>>;
-const NodeBuffer = (globalThis as any).Buffer as {
-	from(text: string): Bytes;
-	concat(list: Bytes[]): Bytes;
-};
+type Bytes = Buffer;
 
 type Part =
 	| { name: string; value: string }
 	| { name: string; fileName: string; contentType: string; data: Bytes };
 
-/** Builds a multipart/form-data body as a Buffer, so the node needs no runtime dependency. */
+/** Builds a multipart/form-data body as a Buffer, so the node needs no runtime dependency (only Node's own Buffer). */
 export function buildMultipart(parts: Part[], boundary: string): Bytes {
 	const chunks: Bytes[] = [];
 	for (const part of parts) {
 		if ('data' in part) {
 			const fileName = part.fileName.replace(/"/g, '');
 			chunks.push(
-				NodeBuffer.from(
+				Buffer.from(
 					`--${boundary}\r\nContent-Disposition: form-data; name="${part.name}"; filename="${fileName}"\r\nContent-Type: ${part.contentType}\r\n\r\n`,
 				),
 				part.data,
-				NodeBuffer.from('\r\n'),
+				Buffer.from('\r\n'),
 			);
 		} else {
 			chunks.push(
-				NodeBuffer.from(
+				Buffer.from(
 					`--${boundary}\r\nContent-Disposition: form-data; name="${part.name}"\r\n\r\n${part.value}\r\n`,
 				),
 			);
 		}
 	}
-	chunks.push(NodeBuffer.from(`--${boundary}--\r\n`));
-	return NodeBuffer.concat(chunks);
+	chunks.push(Buffer.from(`--${boundary}--\r\n`));
+	return Buffer.concat(chunks);
 }
 
 /**
