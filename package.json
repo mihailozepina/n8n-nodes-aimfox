@@ -23,6 +23,7 @@
     "format": "prettier nodes credentials --write",
     "lint": "eslint nodes credentials package.json",
     "lintfix": "eslint nodes credentials package.json --fix",
+    "scan": "npx -y @n8n/scan-community-package@latest .",
     "prepublishOnly": "npm run build && npm run lint"
   },
   "files": [
